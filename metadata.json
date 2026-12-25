@@ -1,0 +1,6 @@
+{
+  "name": "Sound Recorder",
+  "description": "A simple Material Design sound recording app.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
