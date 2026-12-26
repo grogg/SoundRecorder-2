@@ -57,16 +57,19 @@ public class MainActivity extends AppCompatActivity {
                 tabs, pager, (tab, position) -> tab.setText(tabTitles[position]));
         mTabLayoutMediator.attach();
 
+        final int insetMask = WindowInsetsCompat.Type.systemBars()
+                | WindowInsetsCompat.Type.displayCutout();
+
         ViewCompat.setOnApplyWindowInsetsListener(appBarLayout, (view, windowInsets) -> {
-            Insets systemBars = windowInsets.getInsets(WindowInsetsCompat.Type.systemBars());
-            view.setPadding(systemBars.left, systemBars.top, systemBars.right, 0);
+            Insets insets = windowInsets.getInsets(insetMask);
+            view.setPadding(insets.left, insets.top, insets.right, 0);
             return windowInsets;
         });
 
         ViewCompat.setOnApplyWindowInsetsListener(pager, (view, windowInsets) -> {
-            Insets systemBars = windowInsets.getInsets(WindowInsetsCompat.Type.systemBars());
-            view.setPadding(systemBars.left, 0, systemBars.right, systemBars.bottom);
-            return windowInsets;
+            Insets insets = windowInsets.getInsets(insetMask);
+            view.setPadding(insets.left, 0, insets.right, insets.bottom);
+            return WindowInsetsCompat.CONSUMED;
         });
     }
 

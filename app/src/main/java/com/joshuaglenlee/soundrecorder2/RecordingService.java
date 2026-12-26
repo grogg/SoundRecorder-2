@@ -115,6 +115,10 @@ public class RecordingService extends Service {
             sStartElapsedRealtime = 0L;
             notifyRecordingStateChanged(false, 0L);
         }
+        if (mDatabase != null) {
+            mDatabase.close();
+            mDatabase = null;
+        }
         super.onDestroy();
     }
 

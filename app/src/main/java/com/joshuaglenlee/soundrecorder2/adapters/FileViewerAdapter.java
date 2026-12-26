@@ -70,6 +70,7 @@ public class FileViewerAdapter extends RecyclerView.Adapter<FileViewerAdapter.Re
     public void detach() {
         DBHelper.clearOnDatabaseChangedListener(this);
         mMainHandler.removeCallbacksAndMessages(null);
+        mDatabase.close();
     }
 
     public void refresh() {
